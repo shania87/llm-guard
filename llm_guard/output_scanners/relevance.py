@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
-
 import numpy as np
 import torch
 
@@ -35,10 +33,6 @@ MODEL_EN_BGE_SMALL = Model(
     onnx_revision="5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
     onnx_subfolder="onnx",
 )
-
-
-if TYPE_CHECKING:
-    import optimum.onnxruntime
 
 
 class Relevance(Scanner):
@@ -79,16 +73,9 @@ class Relevance(Scanner):
             use_onnx = False
 
         if use_onnx:
-            optimum_onnxruntime = cast(
+            optimum_onnxruntime = lazy_load_dep(
                 "optimum.onnxruntime",
-                lazy_load_dep(
-                    "optimum.onnxruntime",
-                    (
-                        "optimum[onnxruntime-gpu]"
-                        if device().type == "cuda"
-                        else "optimum[onnxruntime]"
-                    ),
-                ),
+                ("optimum[onnxruntime-gpu]" if device().type == "cuda" else "optimum[onnxruntime]"),
             )
             assert model.onnx_path is not None
             self._model = optimum_onnxruntime.ORTModelForFeatureExtraction.from_pretrained(

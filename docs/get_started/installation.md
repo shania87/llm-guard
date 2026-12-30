@@ -4,9 +4,8 @@
 
 Supported Python versions:
 
-- 3.9
-- 3.10
 - 3.11
+- 3.12
 
 ## Using `pip`
 
@@ -22,7 +21,7 @@ If you have issue installing the package due to missing `torch`, you can try the
 
 ```bash
 pip install wheel
-pip install torch==2.0.1
+pip install torch
 pip install llm-guard --no-build-isolation
 ```
 

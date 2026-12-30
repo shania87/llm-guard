@@ -28,16 +28,20 @@ def get_tokenizer(model: Model):
 
 @lru_cache(maxsize=None)  # Unbounded cache
 def is_onnx_supported() -> bool:
-    is_supported = importlib.util.find_spec("optimum.onnxruntime") is not None  # type: ignore
-    if not is_supported:
+    # Finding the package isn't enough: optimum loads its models lazily and an installed version
+    # can be incompatible with transformers, which only shows once a model class is accessed.
+    try:
+        onnxruntime = importlib.import_module("optimum.onnxruntime")
+        onnxruntime.ORTModelForSequenceClassification
+    except (ImportError, AttributeError, RuntimeError) as e:
         LOGGER.warning(
-            "ONNX Runtime is not available. "
-            "Please install optimum: "
-            "`pip install llm-guard[onnxruntime]` for CPU or "
-            "`pip install llm-guard[onnxruntime-gpu]` for GPU to enable ONNX Runtime optimizations."
+            "ONNX Runtime is not available. It needs an `optimum-onnx` version that supports "
+            "the installed version of transformers.",
+            error=str(e),
         )
+        return False
 
-    return is_supported
+    return True
 
 
 def _ort_model_for_sequence_classification(

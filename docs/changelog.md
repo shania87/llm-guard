@@ -11,13 +11,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 ### Fixed
--
+- `use_onnx=True` falls back to PyTorch when `optimum` is missing or incompatible, instead of raising an error.
 
 ### Changed
--
+- Upgrade `transformers` to 5.27.1, `json-repair` to 0.64.11, `regex` to 2026.12.32, and the API's OpenTelemetry packages to 1.46.2, to fix known security vulnerabilities.
 
 ### Removed
--
+- Python 3.10 support, because `transformers` 5.25 and later need Python 3.11.
+- The `onnxruntime` and `onnxruntime-gpu` extras, because `optimum-onnx` does not support `transformers` 5 yet.
 
 ## [0.3.16] - 2025-05-19
 
