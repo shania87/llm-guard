@@ -1,0 +1,8 @@
+# The API images are built from the repository root. Only send what they need.
+*
+!LICENSE
+!README.md
+!pyproject.toml
+!llm_guard
+!llm_guard_api
+**/__pycache__

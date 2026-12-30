@@ -2,12 +2,11 @@
 
 ## From source
 
-1. Copy the code from [llm_guard_api](https://github.com/protectai/llm-guard/tree/main/llm_guard_api)
+1. Clone this repository and go to the `llm_guard_api` folder. The API uses the `llm_guard` library from the same repository, so you need both.
 
 2. Install dependencies (preferably in a virtual environment)
 ```bash
-python -m pip install ".[cpu]"
-python -m pip install ".[gpu]" # If you have a GPU
+python -m pip install .. .
 ```
 
 3. Alternatively, you can use Makefile:
@@ -41,13 +40,19 @@ It will preload models in the shared memory among workers, which can be useful f
 
 ## From Docker
 
-Either build the Docker image or pull our official image from [Docker Hub](https://hub.docker.com/r/laiyer/llm-guard-api).
+Build the Docker image from this repository. The official image on [Docker Hub](https://hub.docker.com/r/laiyer/llm-guard-api) contains Protect AI's last release, not this code.
 
 In order to build the Docker image, run the following command:
 
 ```bash
 make build-docker-multi
 make build-docker-cuda-multi # If you have a GPU
+```
+
+Or build and run it with Docker Compose from the `llm_guard_api` folder:
+
+```bash
+docker compose up --build -d
 ```
 
 Or pull the official image:
