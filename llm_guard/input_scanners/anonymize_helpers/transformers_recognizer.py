@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import copy
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, Any
 
 from presidio_analyzer import AnalysisExplanation, EntityRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpArtifacts
@@ -138,7 +138,7 @@ class TransformersRecognizer(EntityRecognizer):
 
         self.model.pipeline_kwargs["ignore_labels"] = self.ignore_labels
 
-        transformers = cast("transformers", lazy_load_dep("transformers"))
+        transformers = lazy_load_dep("transformers")
         self.pipeline = transformers.pipelines.pipeline(
             "ner",
             model=tf_model,

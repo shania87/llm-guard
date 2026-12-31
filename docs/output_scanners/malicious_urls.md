@@ -12,18 +12,18 @@ output.
 ## How it works
 
 The scanner uses
-the [DunnBC22/codebert-base-Malicious_URLs](https://huggingface.co/DunnBC22/codebert-base-Malicious_URLs) model from
+the [CrabInHoney/urlbert-tiny-v4-phishing-classifier](https://huggingface.co/CrabInHoney/urlbert-tiny-v4-phishing-classifier) model from
 HuggingFace to evaluate the security of a given URL.
 
-The model provides a score between 0 and 1 for a URL being malware. This score is then compared against a pre-set
-threshold to determine if the website is malicious. A score above the threshold suggests a malware link.
+The model provides a score between 0 and 1 for a URL being phishing. This score is then compared against a pre-set
+threshold to determine if the website is malicious. A score above the threshold suggests a phishing link.
 
 ## Usage
 
 ```python
 from llm_guard.output_scanners import MaliciousURLs
 
-scanner = MaliciousURLs(threshold=0.7)
+scanner = MaliciousURLs(threshold=0.95)
 sanitized_output, is_valid, risk_score = scanner.scan(prompt, model_output)
 ```
 
@@ -32,6 +32,8 @@ sanitized_output, is_valid, risk_score = scanner.scan(prompt, model_output)
 [Read more](../tutorials/optimization.md)
 
 ## Benchmarks
+
+These figures were measured with the scanner's previous, larger model.
 
 Test setup:
 
