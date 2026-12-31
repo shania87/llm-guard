@@ -4,14 +4,13 @@
 
 ONNX (Open Neural Network Exchange) provides a high-performance inference engine for machine learning models, allowing for faster and more efficient model execution. If an ONNX version of a model is available, it can serve as a substantial optimization for the scanner.
 
-To leverage ONNX Runtime, you must first install the appropriate package:
+!!! warning
 
-```sh
-pip install llm-guard[onnxruntime] # for CPU instances
-pip install llm-guard[onnxruntime-gpu] # for GPU instances
-```
+    ONNX Runtime is not available with the transformers version LLM Guard uses now. Hugging Face's
+    `optimum-onnx` package does not support transformers 5 yet, so the `onnxruntime` and `onnxruntime-gpu`
+    extras were removed. With `use_onnx=True`, scanners log a warning and run on PyTorch instead.
 
-Activate ONNX by initializing your scanner with the use_onnx parameter set to True:
+Once a compatible `optimum-onnx` is installed, activate ONNX by initializing your scanner with the use_onnx parameter set to True:
 
 ```python
 scanner = Code(languages=["PHP"], use_onnx=True)

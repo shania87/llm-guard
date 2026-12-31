@@ -27,18 +27,22 @@ ENV PYTHONDONTWRITEBYTECODE 1
 # Set up a working directory
 WORKDIR $HOME/app
 
+# Copy the llm-guard library from this repository, so the image runs this code and not the PyPI release
+COPY --chown=user:user pyproject.toml README.md LICENSE ./llm-guard/
+COPY --chown=user:user llm_guard ./llm-guard/llm_guard
+
 # Copy pyproject.toml and other necessary files for installation
-COPY --chown=user:user pyproject.toml ./
-COPY --chown=user:user app ./app
+COPY --chown=user:user llm_guard_api/pyproject.toml llm_guard_api/README.md ./
+COPY --chown=user:user llm_guard_api/app ./app
 
 # Install the project's dependencies
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir ".[cpu]"
+    pip install --no-cache-dir ./llm-guard .
 
 RUN python -m spacy download en_core_web_sm
 
-COPY --chown=user:user ./config/scanners.yml ./config/scanners.yml
-COPY --chown=user:user entrypoint.sh ./entrypoint.sh
+COPY --chown=user:user llm_guard_api/config/scanners.yml ./config/scanners.yml
+COPY --chown=user:user llm_guard_api/entrypoint.sh ./entrypoint.sh
 
 RUN chmod +x ./entrypoint.sh
 

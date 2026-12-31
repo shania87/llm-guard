@@ -24,9 +24,9 @@ permissions:
 jobs:
   test:
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.11", "3.12"]
 
     runs-on: ubuntu-latest
 
@@ -65,4 +65,4 @@ jobs:
         env:
           HF_HUB_DISABLE_CACHE: 1   # prevents cache from filling up runner disk
         run: |
-          python -m pytest --exitfirst --verbose --failed-first --cov=. --color=yes --code-highlight=yes
+          python -m pytest --verbose --failed-first --cov=. --color=yes --code-highlight=yes

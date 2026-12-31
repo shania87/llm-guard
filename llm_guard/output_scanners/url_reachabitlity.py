@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from http import HTTPStatus
+
 import requests
 
 from llm_guard.util import extract_urls, get_logger
@@ -22,9 +24,9 @@ class URLReachability(Scanner):
         """
         if success_status_codes is None:
             success_status_codes = [
-                requests.codes.ok,
-                requests.codes.created,
-                requests.codes.accepted,
+                HTTPStatus.OK,
+                HTTPStatus.CREATED,
+                HTTPStatus.ACCEPTED,
             ]
 
         self._success_status_codes = success_status_codes
