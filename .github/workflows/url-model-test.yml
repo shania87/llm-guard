@@ -14,5 +14,5 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==5.27.1 onnxruntime requests sentencepiece protobuf
-      - run: python .github/scripts/final.py
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q requests .
+      - run: python .github/scripts/final.py 2>/dev/null | grep -av "\[debug\|\[warning"

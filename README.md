@@ -1,6 +1,6 @@
 > [!WARNING]
 > **THIS PROJECT HAS BEEN ARCHIVED.**
-> 
+>
 > This project and its associated models on [Hugging Face](https://huggingface.co/protectai) are no longer under active development or maintained.
 
 # LLM Guard - The Security Toolkit for LLM Interactions
@@ -42,7 +42,7 @@ pip install llm-guard
   out-of-the-box, please be informed that we're constantly improving and updating the repository.
 - Base functionality requires a limited number of libraries. As you explore more advanced features, necessary libraries
   will be automatically installed.
-- Ensure you're using Python version 3.9 or higher. Confirm with: `python --version`.
+- Ensure you're using Python version 3.11 or 3.12. Confirm with: `python --version`.
 - Library installation issues? Consider upgrading pip: `python -m pip install --upgrade pip`.
 
 **Examples**:
