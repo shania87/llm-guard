@@ -1,0 +1,22 @@
+# Temporary, by Claude Duet: compares models for the MaliciousURLs scanner. The branch is deleted afterwards.
+name: URL model comparison (temporary)
+on:
+  push:
+    branches: [scratch/claude-duet-url-model-test]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==5.27.1 onnxruntime requests sentencepiece protobuf
+      - run: >
+          python .github/scripts/compare.py protectai/codebert-base-Malicious_URLs-onnx CrabInHoney/urlbert-tiny-v4-malicious-url-classifier
+          CrabInHoney/urlbert-tiny-v3-malicious-url-classifier CrabInHoney/urlbert-tiny-v4-phishing-classifier CrabInHoney/urlbert-tiny-v6
+          kmack/malicious-url-detection najlajj453/malicious-url-distilbert bgspaditya/malurl-roberta-10e
+          Adnan-AI-Labs/URLShield-DistilBERT Eason918/malicious-url-detector-v2 r3ddkahili/final-complete-malicious-url-model
