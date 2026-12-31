@@ -15,7 +15,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==5.27.1 onnxruntime requests sentencepiece protobuf
-      - run: >
-          python .github/scripts/compare.py protectai/codebert-base-Malicious_URLs-onnx kmack/malicious-url-detection CrabInHoney/urlbert-tiny-v4-malicious-url-classifier CrabInHoney/urlbert-tiny-v4-phishing-classifier
-          'CrabInHoney/urlbert-tiny-v6#malicious_urls_4class' 'CrabInHoney/urlbert-tiny-v6#phishdestroy_destroylist' 'CrabInHoney/urlbert-tiny-v6#phishbd_2026' 'CrabInHoney/urlbert-tiny-v6#url_65lakh' 'CrabInHoney/urlbert-tiny-v6#kmack_phishing_urls' 'CrabInHoney/urlbert-tiny-v6#phiusiil_phishing_url' 'CrabInHoney/urlbert-tiny-v6#ealvaradob_phishing_dataset'
-          ealvaradob/bert-finetuned-phishing ealvaradob/bert-phishing-url cybersectony/phishing-email-detection-distilbert_v2.4.1 imanoop7/bert-phishing-detector adhit-420/bert-phishing-classifier
+      - run: python .github/scripts/final.py
