@@ -14,7 +14,7 @@ except Exception as e: print("wiki", repr(e))
 https = lambda u: re.sub("^http:", "https:", u); http = lambda u: re.sub("^https:", "http:", u)
 print("schemes", {k: collections.Counter(u.split(":")[0] for u in v) for k, v in sets.items()})
 T = (.5, .7, .8, .9, .95)
-for name, bad in (("CrabInHoney/urlbert-tiny-v4-phishing-classifier", {"LABEL_1"}), ("kmack/malicious-url-detection", {"MALWARE"}), ("ealvaradob/bert-finetuned-phishing", {"phishing"})):
+for name, bad in (("CrabInHoney/urlbert-tiny-v4-phishing-classifier", {"LABEL_1"}), ("kmack/malicious-url-detection", {"MALWARE"})):
     ml = 64 if "Crab" in name else 128
     pl = pipeline("text-classification", model=name, top_k=None)
     score = lambda us: [max(x["score"] for x in r if x["label"] in bad) for r in pl(us, truncation=True, max_length=ml, batch_size=32, return_token_type_ids=False)]
