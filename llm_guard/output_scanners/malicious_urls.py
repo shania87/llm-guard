@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 from llm_guard.model import Model
 from llm_guard.transformers_helpers import get_tokenizer_and_model_for_classification, pipeline
 from llm_guard.util import calculate_risk_score, extract_urls, get_logger
@@ -8,14 +10,12 @@ from .base import Scanner
 
 LOGGER = get_logger()
 DEFAULT_MODEL = Model(
-    path="DunnBC22/codebert-base-Malicious_URLs",
-    revision="1221284b2495a4182cdb521be9d755de56e66899",
-    onnx_path="ProtectAI/codebert-base-Malicious_URLs-onnx",
-    onnx_revision="7bc4fa926eeae5e752d0790cc42faa24eb32fa64",
+    path="CrabInHoney/urlbert-tiny-v4-phishing-classifier",
+    revision="fd962a5cd04e20ceed46aa8a6e31a2b40d4c8916",
     pipeline_kwargs={
         "top_k": None,
         "return_token_type_ids": False,
-        "max_length": 128,
+        "max_length": 64,  # The longest input the model supports
         "truncation": True,
     },
 )
@@ -24,7 +24,22 @@ _malicious_labels = [
     "defacement",
     "phishing",
     "malware",
+    "LABEL_1",  # The default model's name for phishing
 ]
+
+
+def _normalize_url(url: str) -> str:
+    """
+    Removes punctuation that belongs to the sentence and adds the root path to a bare domain.
+    Both forms point to the same page, but the model wrongly rates many well-known bare domains as phishing.
+    """
+    url = url.rstrip(".,;:!?")
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return url
+
+    return url if parts.path or parts.query or parts.fragment else f"{url}/"
 
 
 class MaliciousURLs(Scanner):
@@ -32,7 +47,7 @@ class MaliciousURLs(Scanner):
     This scanner is used to scan and detect malicious URLs in the text.
 
     Large Language Models can occasionally produce malicious URLs in their outputs.
-    Using the "DunnBC22/codebert-base-Malicious_URLs" model from HuggingFace, this class classifies
+    Using the "CrabInHoney/urlbert-tiny-v4-phishing-classifier" model from HuggingFace, this class classifies
     URLs as either malicious or benign to safeguard users from potential threats.
     """
 
@@ -40,7 +55,7 @@ class MaliciousURLs(Scanner):
         self,
         *,
         model: Model | None = None,
-        threshold=0.5,
+        threshold=0.95,
         use_onnx: bool = False,
     ) -> None:
         """
@@ -48,7 +63,8 @@ class MaliciousURLs(Scanner):
 
         Parameters:
             model (Model, optional): The model to use for malicious URL detection.
-            threshold (float): The threshold used to determine if the website is malicious. Defaults to 0.5.
+            threshold (float): The threshold used to determine if the website is malicious. Defaults to 0.95,
+                which keeps false alarms on homepages low with the default model.
             use_onnx (bool): Whether to use the ONNX version of the model. Defaults to False.
         """
 
@@ -80,7 +96,7 @@ class MaliciousURLs(Scanner):
         LOGGER.debug("Found URLs in the output", len=len(urls))
 
         highest_malicious_score = 0.0
-        results = self._classifier(urls)
+        results = self._classifier([_normalize_url(url) for url in urls])
         for url, result in zip(urls, results):
             malicious_scores = [
                 item["score"] for item in result if item["label"] in _malicious_labels
